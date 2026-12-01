@@ -14,13 +14,14 @@ import LocationOnIcon from '@mui/icons-material/LocationOn';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import { motion } from 'framer-motion';
 import { useLocale } from '@/i18n/LocaleProvider';
+import { legalNav } from '@/content/legalNav';
 
 const socialLinks = [
   { icon: InstagramIcon, href: 'https://www.instagram.com/erai_pharm', label: 'Instagram' },
 ];
 
 export default function Footer() {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
 
   const navLinks = [
     { label: t.nav.home, href: '/' },
@@ -211,6 +212,31 @@ export default function Footer() {
         </Grid>
 
         <Divider sx={{ my: { xs: 5, md: 6 }, borderColor: 'rgba(255, 255, 255, 0.1)' }} />
+
+        <Box sx={{ mb: 3 }}>
+          <Typography variant="body2" sx={{ fontWeight: 600, mb: 1.5 }}>
+            {t.footer.documents}
+          </Typography>
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', columnGap: 2.5, rowGap: 1 }}>
+            {legalNav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                style={{ color: 'rgba(255, 255, 255, 0.85)', textDecoration: 'none' }}
+              >
+                <Typography
+                  variant="body2"
+                  sx={{
+                    '&:hover': { color: 'white' },
+                    transition: 'color 0.2s ease',
+                  }}
+                >
+                  {locale === 'kg' ? item.kg : item.ru}
+                </Typography>
+              </Link>
+            ))}
+          </Box>
+        </Box>
 
         {/* Copyright */}
         <Box

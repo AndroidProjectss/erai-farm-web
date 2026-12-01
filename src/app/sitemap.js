@@ -1,3 +1,5 @@
+import { legalNav } from '@/content/legalNav';
+
 export default function sitemap() {
   const baseUrl = 'https://www.erai.kg';
   const now = new Date();
@@ -33,5 +35,17 @@ export default function sitemap() {
       changeFrequency: 'monthly',
       priority: 0.9,
     },
+    {
+      url: `${baseUrl}/legal`,
+      lastModified: now,
+      changeFrequency: 'yearly',
+      priority: 0.4,
+    },
+    ...legalNav.map((item) => ({
+      url: `${baseUrl}${item.href}`,
+      lastModified: now,
+      changeFrequency: 'yearly',
+      priority: item.slug === 'privacy' || item.slug === 'account-deletion' ? 0.5 : 0.3,
+    })),
   ];
 }

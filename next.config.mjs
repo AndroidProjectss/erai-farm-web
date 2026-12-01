@@ -22,6 +22,11 @@ const nextConfig = {
 
   async redirects() {
     return [
+      { source: '/privacy', destination: '/legal/privacy', permanent: true },
+      { source: '/privacy-policy', destination: '/legal/privacy', permanent: true },
+      { source: '/terms', destination: '/legal/terms', permanent: true },
+      { source: '/offer', destination: '/legal/offer', permanent: true },
+      { source: '/account-deletion', destination: '/legal/account-deletion', permanent: true },
       {
         source: '/:path*',
         has: [
