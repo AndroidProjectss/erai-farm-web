@@ -1,4 +1,5 @@
 import { Inter } from 'next/font/google';
+import Script from 'next/script';
 import './globals.css';
 import ThemeProvider from '@/theme/ThemeProvider';
 import Header from '@/components/Header';
@@ -113,6 +114,10 @@ export default async function RootLayout({ children }) {
   return (
     <html lang={initialLocale} className={inter.variable}>
       <body>
+        <Script
+          src="https://app.ityman.ru/js/ityman-w.js?widget-id=APP-811"
+          strategy="afterInteractive"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
