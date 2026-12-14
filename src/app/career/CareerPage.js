@@ -279,7 +279,7 @@ export default function CareerPage() {
                         {t.careerPage.hrPhone}
                       </Typography>
                       <Typography variant="body2" sx={{ opacity: 0.9, mt: 1 }}>
-                        +996 706 929230
+                          +996 506 123701
                       </Typography>
                     </Paper>
                   </Grid>
